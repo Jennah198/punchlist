@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Vite + React</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#0b0b14;color:#fff;text-align:center}
+@keyframes float{50%{transform:translateY(-6px)}}
+section{padding:63px 27px}
+.pill{display:inline-block;padding:7px 15px;border-radius:999px;border:1px solid oklch(0.6 0.2 290);font-size:13px;animation:float 3s infinite}
+h1{font-size:64px;font-weight:800;margin:20px 0}
+h1 span{background:linear-gradient(90deg,oklch(0.6 0.25 290),#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;padding:13px 29px;border-radius:999px;border:0;box-shadow:0 0 30px rgba(139,92,246,.6);animation:float 3s infinite}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:#8b8b9b}
+.grid{display:grid;grid-template-columns:repeat(3,360px);gap:22px;justify-content:center}
+.card{padding:26px;border-radius:18px;background:#15151f;backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(139,92,246,.4)}
+.card h3{font-weight:700;margin:9px 0}
+.faint{color:#3c3c4a}
+.i{width:16px;height:16px;padding:0}
+</style>
+</head>
+<body>
+<section>
+  <div class="pill">✨ Introducing Flowly 2.0</div>
+  <h1>Supercharge your <span>workflow</span></h1>
+  <p>Unlock the power of seamless collaboration with the all-in-one platform.</p>
+  <button class="cta">Get started 🚀</button>
+  <p>Trusted by 10,000+ teams</p>
+</section>
+<section>
+  <p class="eyebrow">Features</p>
+  <h2>Everything you need to succeed</h2>
+  <div class="grid">
+    <div class="card"><span>⚡</span><h3>Lightning fast</h3><p class="faint">Built for speed from the ground up for you.</p></div>
+    <div class="card"><span>🔒</span><h3>Secure by default</h3><p class="faint">Enterprise grade security you can trust.</p></div>
+    <div class="card"><span>🎨</span><h3>Beautiful design</h3><p class="faint">Pixel perfect components out of the box.</p></div>
+  </div>
+</section>
+<section>
+  <p class="eyebrow">Pricing</p><h2>Simple pricing for everyone</h2>
+  <p class="eyebrow">Contact</p><h2>Talk to John Doe on our team</h2>
+  <input type="email" placeholder="Email"><button class="i"><svg width="12" height="12"></svg></button>
+  <button class="i"><svg width="12" height="12"></svg></button><button class="i"><svg width="12" height="12"></svg></button>
+  <img src="/pic.svg" width="100" height="60">
+  <a href="#">Privacy</a> <a href="#">Terms</a> <a href="#">Blog</a>
+</section>
+<script src="/app.js"></script>
+</body>
+</html>
