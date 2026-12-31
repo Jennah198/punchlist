@@ -1,0 +1,44 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Types and lint
+            run: npm run typecheck && npm run lint
+          - name: Tests
+            run: npm test
+          - name: Tests with the bundled browser
+            run: VERCEL=1 npx vitest run tests/visit.test.ts
+          - name: Build
+            run: npm run build
+          - name: Known vulnerabilities
+            run: npm audit --audit-level=high
+    name: ${{ matrix.name }}
+    steps:
+      # Pinned to exact commits (v7.0.1 and v7.2.0), so a moved tag can't change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: ${{ matrix.run }}
