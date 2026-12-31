@@ -4,6 +4,8 @@ Walk your site before your users do. Paste a link or drop a screenshot, and Punc
 
 ![The checker showing numbered tape marks on a page and the list beside it](docs/result.png)
 
+Try it at **https://punchlist-chi.vercel.app**
+
 It also teaches what experienced developers check before they ship:
 
 - **39 lessons** on security, crashes, databases, architecture, testing, going live and design. Each says why the demo looked fine, what goes wrong with real people, how to test your own app for it, and a prompt that fixes it.
